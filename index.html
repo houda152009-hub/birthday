@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة خاصة جداً! ❤️</title>
+    <!-- مكتبة فرقعة الزينة التلقائية -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef2, #ffd1dc);
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            margin: 20px;
+        }
+        #lock-screen { display: flex; flex-direction: column; align-items: center; }
+        #content-screen { display: none; }
+        h1 { color: #ff4d6d; font-size: 2.3rem; margin-bottom: 15px; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+        .password-input {
+            width: 80%; padding: 12px; font-size: 1.2rem;
+            border: 2px solid #ff758f; border-radius: 25px;
+            text-align: center; margin-bottom: 15px; outline: none;
+        }
+        .btn {
+            background-color: #ff4d6d; color: white; border: none;
+            padding: 12px 25px; font-size: 1.1rem; border-radius: 25px;
+            cursor: pointer; transition: 0.3s; width: 60%;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn:hover { background-color: #ff758f; transform: scale(1.05); }
+        #error-msg { color: #ff0033; font-weight: bold; margin-top: 10px; display: none; }
+        .countdown { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .time-box {
+            background: #ff4d6d; color: white; padding: 10px 15px;
+            border-radius: 10px; font-size: 1.2rem; font-weight: bold; min-width: 60px;
+        }
+        .time-label { font-size: 0.8rem; display: block; font-weight: normal; margin-top: 5px;}
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى: قفل الرقم السري -->
+    <div class="container" id="lock-screen">
+        <h1>هناك مفاجأة بانتظارك! 🔐❤️</h1>
+        <p>هذه الصفحة مخصصة لكِ فقط، لفتح المفاجأة يرجى إدخال الرقم السري الخاص بنا:</p>
+        <input type="password" id="password-field" class="password-input" placeholder="ادخلي الرقم السري هنا...">
+        <button class="btn" onclick="checkPassword()">افتحي المفاجأة ✨</button>
+        <p id="error-msg">الرقم السري خاطئ يا حبيبتي، ركزي وحاولي تاني! 🤔❤️</p>
+    </div>
+
+    <!-- الشاشة الثانية: المفاجأة والعداد -->
+    <div class="container" id="content-screen">
+        <h1>كل سنة وأنتِ طيبة يا حبيبتي! 🎉❤️</h1>
+        <p>اليوم هو أجمل يوم في السنة لأنكِ ولدتِ فيه. شكراً لأنكِ في حياتي ولأنكِ تجعلين كل شيء أجمل.</p>
+        
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><span class="time-label">أيام</span></div>
+            <div class="time-box"><span id="hours">00</span><span class="time-label">ساعات</span></div>
+            <div class="time-box"><span id="minutes">00</span><span class="time-label">دقائق</span></div>
+            <div class="time-box"><span id="seconds">00</span><span class="time-label">ثواني</span></div>
+        </div>
+
+        <button class="btn" style="width:auto;" onclick="celebrate()">اضغطي هنا للمزيد من البالونات! 🎈</button>
+    </div>
+
+    <script>
+        // الرقم السري المكتوب هو 2026 (يمكنك تغييره لأي شيء بين العلامات)
+        const correctPassword = "2026"; 
+
+        // تاريخ ميلادها (يمكنك تعديل السنة-الشهر-اليوم هنا)
+        const birthday = new Date("2026-10-15T00:00:00").getTime(); 
+
+        function checkPassword() {
+            const userInput = document.getElementById("password-field").value;
+            if (userInput === correctPassword) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("content-screen").style.display = "block";
+                celebrate();
+                startCountdown();
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+        }
+
+        function startCountdown() {
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const diff = birthday - now;
+                if (diff <= 0) {
+                    clearInterval(timer);
+                    document.getElementById("countdown").innerHTML = "<h3>❤️ اليوم هو عيد ميلادك السعيد! ❤️</h3>";
+                    return;
+                }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+                document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+                document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+                document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
